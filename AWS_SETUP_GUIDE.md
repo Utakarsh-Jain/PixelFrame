@@ -120,11 +120,13 @@ cd PixelFrame
 Create `/server/.env` without AWS access keys (EC2 IAM Role handles authentication automatically!):
 
 ```env
-AWS_REGION=us-east-1
-AWS_BUCKET_NAME=pixelframe-media-storage-[your-name]
+AWS_REGION=ap-south-1
+AWS_BUCKET_NAME=pixelframe-images-utakarshjain-2026
 PORT=5000
 NODE_ENV=production
-CLIENT_URL=http://<YOUR_EC2_PUBLIC_IP>:5173
+CLIENT_URL=*
+# Optional: set SERVER_URL if backend is hosted on separate domain/IP
+# SERVER_URL=http://<YOUR_EC2_PUBLIC_IP>:5000
 ```
 
 Install dependencies & start backend:
@@ -140,6 +142,8 @@ Start frontend (in separate terminal or via PM2):
 ```bash
 cd ../client
 npm install
+# Set VITE_API_URL to your EC2 Public IP or leave empty if using Vite proxy / same domain
+# export VITE_API_URL=http://<YOUR_EC2_PUBLIC_IP>:5000
 npm run build
 npx preview --host 0.0.0.0 --port 5173
 ```

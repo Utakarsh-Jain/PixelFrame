@@ -31,11 +31,11 @@ function formatDate(dateStr) {
 }
 
 function isImageFile(name) {
-  return /\.(jpe?g|png|webp)$/i.test(name);
+  return /\.(jpe?g|png|webp|gif|svg|avif|bmp|tiff|heic)$/i.test(name);
 }
 
 function isVideoFile(name) {
-  return /\.(mp4|mov|avi|mkv)$/i.test(name);
+  return /\.(mp4|webm|ogg|mov|avi|mkv)$/i.test(name);
 }
 
 const Gallery = forwardRef(function Gallery(_props, ref) {
@@ -169,6 +169,11 @@ const Gallery = forwardRef(function Gallery(_props, ref) {
                       alt={file.fileName}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
+                      onError={(e) => {
+                        if (file.rawS3Url && e.target.src !== file.rawS3Url) {
+                          e.target.src = file.rawS3Url;
+                        }
+                      }}
                     />
                   )}
                   {video && (
@@ -177,6 +182,11 @@ const Gallery = forwardRef(function Gallery(_props, ref) {
                       controls
                       preload="metadata"
                       className="w-full h-full object-cover"
+                      onError={(e) => {
+                        if (file.rawS3Url && e.target.src !== file.rawS3Url) {
+                          e.target.src = file.rawS3Url;
+                        }
+                      }}
                     />
                   )}
                   {!image && !video && (

@@ -22,7 +22,8 @@ export async function uploadToS3(file) {
   await s3Client.send(command);
 
   const rawS3Url = `https://${BUCKET_NAME}.s3.${AWS_REGION}.amazonaws.com/${objectKey}`;
-  const localProxyUrl = `http://localhost:5000/files/media/${objectKey}`;
+  const baseUrl = process.env.SERVER_URL || '';
+  const localProxyUrl = baseUrl ? `${baseUrl}/files/media/${objectKey}` : `/files/media/${objectKey}`;
 
   const result = {
     fileName: file.originalname,
@@ -61,7 +62,8 @@ export async function listS3Files() {
 
   const files = contents.map((item) => {
     const rawS3Url = `https://${BUCKET_NAME}.s3.${AWS_REGION}.amazonaws.com/${item.Key}`;
-    const localProxyUrl = `http://localhost:5000/files/media/${item.Key}`;
+    const baseUrl = process.env.SERVER_URL || '';
+    const localProxyUrl = baseUrl ? `${baseUrl}/files/media/${item.Key}` : `/files/media/${item.Key}`;
     const fileName = item.Key.replace('uploads/', '').replace(/^\d+-/, '');
 
     return {
